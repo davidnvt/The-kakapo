@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: The kakapo | Academic Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9edf2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+
+        .reading-panel {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02);
+            border-right: 1px solid #e6edf4;
+        }
+
+        .quiz-panel {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        .reading-panel h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .reading-panel .passage-meta {
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reading-panel p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .reading-panel strong, .reading-panel b {
+            color: #0b4f3c;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 60px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            width: fit-content;
+        }
+        .brand-header i {
+            font-size: 1.3rem;
+            color: #2c7da0;
+        }
+        .brand-header a {
+            font-weight: 700;
+            color: #1f5068;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .brand-header a:hover {
+            text-decoration: underline;
+            color: #0f3b4f;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f8;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+
+        .instruction {
+            background: #f0f6fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            color: #2c4e6e;
+            margin-bottom: 20px;
+            line-height: 1.45;
+            border-left: 3px solid #2c9c6e;
+        }
+
+        .summary-input {
+            display: inline-block;
+            width: 130px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            text-align: center;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+        }
+        .summary-input input:focus {
+            border-color: #2c9c6e;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44,156,110,0.2);
+        }
+        .summary-input input:disabled {
+            background: #f4f7fb;
+            color: #6c86a3;
+        }
+
+        .truefalse-group {
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            transition: 0.2s;
+        }
+        .truefalse-group:hover {
+            border-color: #d0dee9;
+        }
+        .tf-question {
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+            line-height: 1.45;
+        }
+        .tf-options {
+            display: flex;
+            gap: 24px;
+            margin-left: 8px;
+        }
+        .tf-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        .tf-options input {
+            margin: 0;
+            transform: scale(0.9);
+            accent-color: #2c9c6e;
+        }
+
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .btn-submit:hover {
+            background: #1f5e7e;
+            transform: translateY(-1px);
+        }
+        .btn-submit:disabled {
+            background: #b9cfdf;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-badge {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: #e6edf4;
+        }
+
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.45;
+            color: #3a5a78;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-panel, .quiz-panel {
+                width: 100%;
+                height: 50%;
+                padding: 20px;
+            }
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-panel">
+        <div class="brand-header">
+            <i class="fas fa-graduation-cap"></i>
+            <a href="https://www.facebook.com/nvtielts/" target="_blank">Nguyễn Văn Thắng - Academic Hub</a>
+        </div>
+        <h1><i class="fas fa-feather-alt"></i> The kakapo</h1>
+        <div class="passage-meta">
+            <span><i class="far fa-clock"></i> ⏱️ 20 minutes</span>
+            <span><i class="fas fa-question-circle"></i> Questions 1-13</span>
+        </div>
+
+        <p><strong>The kakapo</strong> is a nocturnal, flightless parrot that is critically endangered and one of New Zealand's unique treasures.</p>
+        <p>The kakapo, also known as the owl parrot, is a large, forest-dwelling bird, with a pale owl-like face. Up to 64 cm in length, it has predominantly yellow-green feathers, forward-facing eyes, a large grey beak, large blue feet, and relatively short wings and tail. It is the world's only flightless parrot, and is also possibly one of the world's longest-living birds, with a reported lifespan of up to 100 years.</p>
+        <p>Kakapo are solitary birds and tend to occupy the same home range for many years. They forage on the ground and climb high into trees. They often leap from trees and flap their wings, but at best manage a controlled descent to the ground. They are entirely vegetarian, with their diet including the leaves, roots and bark of trees as well as bulbs, and fern fronds.</p>
+        <p>Kakapo breed in summer and autumn, but only in years when food is plentiful. Males play no part in incubation or chick-rearing - females alone incubate eggs and feed the chicks. The 1-4 eggs are laid in soil, which is repeatedly turned over before and during incubation. The female kakapo has to spend long periods away from the nest searching for food, which leaves the unattended eggs and chicks particularly vulnerable to predators.</p>
+        <p>Before humans arrived, kakapo were common throughout New Zealand's forests. However, this all changed with the arrival of the first Polynesian settlers about 700 years ago. For the early settlers, the flightless kakapo was easy prey. They ate its meat and used its feathers to make soft cloaks. With them came the Polynesian dog and rat, which also preyed on kakapo. By the time European colonisers arrived in the early 1800s, kakapo had become confined to the central North Island and forested parts of the South Island. The fall in kakapo numbers was accelerated by European colonisation. A great deal of habitat was lost through forest clearance, and introduced species such as deer depleted the remaining forests of food. Other predators such as cats, stoats and two more species of rat were also introduced. The kakapo were in serious trouble.</p>
+        <p>In 1894, the New Zealand government launched its first attempt to save the kakapo. Conservationist Richard Henry led an effort to relocate several hundred of the birds to predator-free Resolution Island in Fiordland. Unfortunately, the island didn't remain predator free - stoats arrived within six years, eventually destroying the kakapo population. By the mid-1900s, the kakapo was practically a lost species. Only a few clung to life in the most isolated parts of New Zealand.</p>
+        <p>From 1949 to 1973, the newly formed New Zealand Wildlife Service made over 60 expeditions to find kakapo, focusing mainly on Fiordland. Six were caught, but there were no females amongst them and all but one died within a few months of captivity. In 1974, a new initiative was launched, and by 1977, 18 more kakapo were found in Fiordland. However, there were still no females. In 1977, a large population of males was spotted in Rakiura - a large island free from stoats, ferrets and weasels. There were about 200 individuals, and in 1980 it was confirmed females were also present. These birds have been the foundation of all subsequent work in managing the species.</p>
+        <p>Unfortunately, predation by feral cats on Rakiura Island led to a rapid decline in kakapo numbers. As a result, during 1980-97, the surviving population was evacuated to three island sanctuaries: Codfish Island, Maud Island and Little Barrier Island. However, breeding success was hard to achieve. Rats were found to be a major predator of kakapo chicks and an insufficient number of chicks survived to offset adult mortality. By 1995, although at least 12 chicks had been produced on the islands, only three had survived. The kakapo population had dropped to 51 birds. The critical situation prompted an urgent review of kakapo management in New Zealand.</p>
+        <p>In 1996, a new Recovery Plan was launched, together with a specialist advisory group called the Kakapo Scientific and Technical Advisory Committee and a higher amount of funding. Renewed steps were taken to control predators on the three islands. Cats were eradicated from Little Barrier Island in 1980, and possums were eradicated from Codfish Island by 1986. However, the population did not start to increase until rats were removed from all three islands, and the birds were more intensively managed. This involved moving the birds between islands, supplementary feeding of adults and rescuing and hand-raising any failing chicks.</p>
+        <p>After the first five years of the Recovery Plan, the population was on target. By 2000, five new females had been produced, and the total population had grown to 62 birds. For the first time, there was cautious optimism for the future of kakapo and by June 2020, a total of 210 birds was recorded.</p>
+        <p>Today, kakapo management continues to be guided by the kakapo Recovery Plan. Its key goals are: minimise the loss of genetic diversity in the kakapo population, restore or maintain sufficient habitat to accommodate the expected increase in the kakapo population, and ensure stakeholders continue to be fully engaged in the preservation of the species.</p>
+    </div>
+
+    <div class="quiz-panel">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- CORRECT ANSWERS ----------
+    const correctAnswers = {
+        q1: "FALSE",
+        q2: "FALSE",
+        q3: "FALSE",
+        q4: "NOT GIVEN",
+        q5: "TRUE",
+        q6: "TRUE",
+        q7: "bulbs",
+        q8: "soil",
+        q9: "feathers",
+        q10: "deer",
+        q11: "1980",
+        q12: "funding",
+        q13: "stakeholders"
+    };
+
+    function normalizeAnswer(value, qId) {
+        if (!value && value !== 0) return "";
+        if (qId === 'q11') {
+            let cleaned = value.toString().trim();
+            return cleaned;  // just compare as string "1980"
+        }
+        if (qId === 'q7' || qId === 'q8' || qId === 'q9' || qId === 'q10' || qId === 'q12' || qId === 'q13') {
+            return value.toString().trim().toLowerCase();
+        }
+        // for TFNG
+        return value.toString().trim();
+    }
+
+    function isAnswerCorrect(qId, userVal) {
+        const normUser = normalizeAnswer(userVal, qId);
+        let expected = correctAnswers[qId];
+        if (qId === 'q11') {
+            expected = "1980";
+            return normUser === expected;
+        }
+        if (qId.startsWith('q') && (qId === 'q7' || qId === 'q8' || qId === 'q9' || qId === 'q10' || qId === 'q12' || qId === 'q13')) {
+            return normUser === expected.toLowerCase();
+        }
+        return normUser === expected;
+    }
+
+    // detailed explanations for each question
+    function getExplanation(qNum, qId, userAnswer, correctVal) {
+        const explanations = {
+            1: "Statement: 'There are other parrots that share the kakapo's inability to fly.' Passage line: 'It is the world's only flightless parrot' (paragraph 2). This means no other parrot is flightless. Contradiction → FALSE.",
+            2: "Statement: 'Adult kakapo produce chicks every year.' Passage: 'Kakapo breed ... only in years when food is plentiful' (paragraph 4). Not every year → FALSE.",
+            3: "Statement: 'Adult male kakapo bring food back to nesting females.' Passage: 'Males play no part in incubation or chick-rearing - females alone incubate eggs and feed the chicks' (paragraph 4). Males do not participate in any parental care, so they do not bring food. Contradiction → FALSE.",
+            4: "Statement: 'The Polynesian rat was a greater threat to the kakapo than Polynesian settlers.' Passage mentions settlers ate them and brought rats/dogs, but no comparison of severity. Therefore → NOT GIVEN.",
+            5: "Statement: 'Kakapo were transferred from Rakiura Island to other locations because they were at risk from feral cats.' Passage: 'predation by feral cats on Rakiura Island led to a rapid decline ... the surviving population was evacuated to three island sanctuaries' (paragraph 8). Exactly matches → TRUE.",
+            6: "Statement: 'One Recovery Plan initiative that helped increase the kakapo population size was caring for struggling young birds.' Passage: 1996 Recovery Plan included 'rescuing and hand-raising any failing chicks' (paragraph 9). This is caring for struggling young birds → TRUE.",
+            7: "Diet consists of fern fronds, various parts of a tree and ______. Paragraph 3: 'diet including ... bulbs, and fern fronds.' → Answer: 'bulbs'.",
+            8: "Nests are created in ______ where eggs are laid. Paragraph 4: 'eggs are laid in soil' → Answer: 'soil'.",
+            9: "The ______ of the kakapo were used to make clothes. Paragraph 5: 'used its feathers to make soft cloaks' → Answer: 'feathers'.",
+            10: "______ were an animal introduced by Europeans that ate kakapo's food sources. Paragraph 5: 'introduced species such as deer depleted the remaining forests of food' → Answer: 'deer'.",
+            11: "Definite sighting of female kakapo on Rakiura Island reported in year ______. Paragraph 7: 'in 1980 it was confirmed females were also present' → Answer: '1980'.",
+            12: "The Recovery Plan included an increase in ______. Paragraph 9: 'a new Recovery Plan was launched ... and a higher amount of funding' → Answer: 'funding'.",
+            13: "A current goal is to maintain the involvement of ______ in kakapo protection. Last paragraph: 'ensure stakeholders continue to be fully engaged' → Answer: 'stakeholders'."
+        };
+        if (explanations[qNum]) return explanations[qNum];
+        return "Refer to the passage for location.";
+    }
+
+    let userAnswers = {
+        q1:"",q2:"",q3:"",q4:"",q5:"",q6:"",
+        q7:"",q8:"",q9:"",q10:"",q11:"",q12:"",q13:""
+    };
+    let submitted = false;
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        // True/False/Not Given (1-6)
+        let tfHtml = `<div class="quiz-card">
+            <div class="section-title">🔍 Questions 1–6</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Do the following statements agree with the information given in the passage?<br><br>
+                Write <strong>TRUE</strong> if the statement agrees, <strong>FALSE</strong> if it contradicts, <strong>NOT GIVEN</strong> if there is no information.
+            </div>`;
+        
+        const statements = {
+            1: "There are other parrots that share the kakapo's inability to fly.",
+            2: "Adult kakapo produce chicks every year.",
+            3: "Adult male kakapo bring food back to nesting females.",
+            4: "The Polynesian rat was a greater threat to the kakapo than Polynesian settlers.",
+            5: "Kakapo were transferred from Rakiura Island to other locations because they were at risk from feral cats.",
+            6: "One Recovery Plan initiative that helped increase the kakapo population size was caring for struggling young birds."
+        };
+        
+        for (let i = 1; i <= 6; i++) {
+            const selected = userAnswers[`q${i}`] || "";
+            tfHtml += `<div class="truefalse-group" id="group-${i}">
+                <div class="tf-question"><strong>${i}.</strong> ${statements[i]}</div>
+                <div class="tf-options">
+                    <label><input type="radio" name="tf${i}" value="TRUE" ${selected === "TRUE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>TRUE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="FALSE" ${selected === "FALSE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>FALSE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="NOT GIVEN" ${selected === "NOT GIVEN" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>NOT GIVEN</strong></label>
+                </div>
+                <div id="exp-${i}" class="explanation-box"></div>
+            </div>`;
+        }
+        tfHtml += `</div>`;
+
+        // Notes completion Q7-13 (inline fields)
+        let notesHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 7–13</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Complete the notes. Choose <strong>ONE WORD AND/OR A NUMBER</strong> from the passage for each answer.
+            </div>
+            <div style="font-size:0.75rem; line-height:1.7;">
+                <p><strong>New Zealand's kakapo</strong><br>
+                • A type of parrot: diet consists of fern fronds, various parts of a tree and <span class="summary-input"><input type="text" id="note-7" placeholder="7" ${submitted ? 'disabled' : ''} value="${userAnswers.q7}"></span><br>
+                • Nests are created in <span class="summary-input"><input type="text" id="note-8" placeholder="8" ${submitted ? 'disabled' : ''} value="${userAnswers.q8}"></span> where eggs are laid.</p>
+                
+                <p><strong>Arrival of Polynesian settlers</strong><br>
+                • The <span class="summary-input"><input type="text" id="note-9" placeholder="9" ${submitted ? 'disabled' : ''} value="${userAnswers.q9}"></span> of the kakapo were used to make clothes.</p>
+                
+                <p><strong>Arrival of European colonists</strong><br>
+                • <span class="summary-input"><input type="text" id="note-10" placeholder="10" ${submitted ? 'disabled' : ''} value="${userAnswers.q10}"></span> were an animal which they introduced that ate the kakapo's food sources.</p>
+                
+                <p><strong>Protecting kakapo</strong><br>
+                • Richard Henry, a conservationist, tried to protect the kakapo.<br>
+                • A definite sighting of female kakapo on Rakiura Island was reported in the year <span class="summary-input"><input type="text" id="note-11" placeholder="11" ${submitted ? 'disabled' : ''} value="${userAnswers.q11}"></span><br>
+                • The Recovery Plan included an increase in <span class="summary-input"><input type="text" id="note-12" placeholder="12" ${submitted ? 'disabled' : ''} value="${userAnswers.q12}"></span><br>
+                • A current goal of the Recovery Plan is to maintain the involvement of <span class="summary-input"><input type="text" id="note-13" placeholder="13" ${submitted ? 'disabled' : ''} value="${userAnswers.q13}"></span> in kakapo protection.</p>
+            </div>
+            <div id="exp-notes" class="explanation-box"></div>
+        </div>`;
+
+        container.innerHTML = tfHtml + notesHtml + `<button id="submitQuizBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+
+        if (!submitted) {
+            // bind note inputs
+            for (let i = 7; i <= 13; i++) {
+                const inp = document.getElementById(`note-${i}`);
+                if (inp) {
+                    inp.addEventListener('input', (e) => {
+                        userAnswers[`q${i}`] = e.target.value.trim();
+                    });
+                }
+            }
+            // bind TF radios
+            for (let i = 1; i <= 6; i++) {
+                const radios = document.querySelectorAll(`input[name="tf${i}"]`);
+                radios.forEach(r => {
+                    r.addEventListener('change', (e) => {
+                        if (e.target.checked) userAnswers[`q${i}`] = e.target.value;
+                    });
+                });
+            }
+            const submitBtn = document.getElementById('submitQuizBtn');
+            if (submitBtn) submitBtn.addEventListener('click', evaluateQuiz);
+        } else {
+            evaluateQuiz();
+        }
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let score = 0;
+        for (let i = 1; i <= 13; i++) {
+            if (isAnswerCorrect(`q${i}`, userAnswers[`q${i}`])) score++;
+        }
+        
+        // Show TF explanations
+        for (let i = 1; i <= 6; i++) {
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                const userVal = userAnswers[`q${i}`] || "(not selected)";
+                const correct = correctAnswers[`q${i}`];
+                const isCor = (userAnswers[`q${i}`] === correct);
+                expDiv.innerHTML = `<strong>${isCor ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${userVal} | Correct: ${correct}<br><br><strong>📖 Explanation:</strong> ${getExplanation(i, `q${i}`, userVal, correct)}`;
+                expDiv.classList.add('show');
+            }
+        }
+        
+        // Show notes explanations (7-13)
+        let notesExpl = `<strong>📝 Notes (7–13) results:</strong><br>`;
+        for (let i = 7; i <= 13; i++) {
+            const qid = `q${i}`;
+            const userVal = userAnswers[qid] || "(blank)";
+            let correctDisplay = correctAnswers[qid];
+            if (qid === 'q11') correctDisplay = "1980";
+            const ok = isAnswerCorrect(qid, userAnswers[qid]);
+            const passRef = (i === 7) ? "para 3: 'bulbs'" : (i === 8 ? "para 4: 'soil'" : (i === 9 ? "para 5: 'feathers'" : (i === 10 ? "para 5: 'deer'" : (i === 11 ? "para 7: '1980'" : (i === 12 ? "para 9: 'funding'" : "para 11: 'stakeholders'")))));
+            notesExpl += `<div>${i}. Your answer: "${userVal}" → ${ok ? '✓ Correct' : '✗ Incorrect'} (Expected: ${correctDisplay})</div>`;
+            notesExpl += `<div class="word-detail">💡 ${getExplanation(i, qid, userVal, correctAnswers[qid])}</div>`;
+        }
+        const notesExpDiv = document.getElementById('exp-notes');
+        if (notesExpDiv) {
+            notesExpDiv.innerHTML = notesExpl;
+            notesExpDiv.classList.add('show');
+        }
+        
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+        
+        // disable all interactive inputs and buttons except reset
+        document.querySelectorAll('input, button').forEach(el => {
+            if (el.id !== 'resetQuizBtn') el.disabled = true;
+        });
+        const submitBtn = document.getElementById('submitQuizBtn');
+        if (submitBtn) submitBtn.disabled = true;
+    }
+
+    function resetAll() {
+        submitted = false;
+        userAnswers = {
+            q1:"",q2:"",q3:"",q4:"",q5:"",q6:"",
+            q7:"",q8:"",q9:"",q10:"",q11:"",q12:"",q13:""
+        };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
